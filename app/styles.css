@@ -1,0 +1,615 @@
+/* ============================================================================
+   Project Pulse Dashboard — Styles
+   
+   A polished, professional dashboard stylesheet implementing the Project Pulse
+   design system. Mobile-first responsive approach with WCAG AA accessibility.
+   ============================================================================ */
+
+/* ============================================================================
+   1. CSS VARIABLES & ROOT STYLES
+   ============================================================================ */
+
+:root {
+  /* Colors — Premium, accessible palette */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --text-tertiary: #94a3b8;
+  --border-light: #e2e8f0;
+  --border-medium: #cbd5e1;
+  --accent-primary: #3b82f6;
+  --accent-primary-light: #dbeafe;
+  --accent-primary-dark: #1e40af;
+
+  /* Shadows — Refined layered elevation system */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.03), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 2px 4px rgba(15, 23, 42, 0.05), 0 4px 8px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 4px 8px rgba(15, 23, 42, 0.06), 0 10px 20px rgba(15, 23, 42, 0.12);
+  --shadow-xl: 0 10px 25px rgba(15, 23, 42, 0.15), 0 20px 40px rgba(15, 23, 42, 0.1);
+
+
+  /* Status Colors — Semantic status indicators with enhanced vibrancy */
+  --status-active: #22c55e;
+  --status-active-bg: #f0fdf4;
+  --status-active-border: #bbf7d0;
+
+  --status-on-hold: #f97316;
+  --status-on-hold-text: #7c2d12;
+  --status-on-hold-bg: #fff7ed;
+  --status-on-hold-border: #fed7aa;
+
+  --status-completed: #0284c7;
+  --status-completed-bg: #f0f9ff;
+  --status-completed-border: #bae6fd;
+
+  /* Priority Colors — Vivid urgency indicators */
+  --priority-high: #dc2626;
+  --priority-medium: #ea580c;
+  --priority-low: #6b7280;
+
+  /* Spacing — 8px scale for consistency */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  /* Border Radius — Modern curves */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+
+  /* Transitions — Refined, polished interactions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-ease: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Typography — Premium system font stack */
+  --font-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Roboto, sans-serif;
+  --font-mono: 'SF Mono', 'Monaco', 'Courier New', monospace;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+}
+
+/* ============================================================================
+   2. BASE & GLOBAL STYLES
+   ============================================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-system);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+  font-weight: var(--font-weight-regular);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================================
+   3. DASHBOARD CONTAINER & LAYOUT
+   ============================================================================ */
+
+.dashboard {
+  min-height: 100vh;
+  padding: var(--spacing-md);
+  background-color: var(--bg-secondary);
+}
+
+.dashboard-header {
+  margin-bottom: var(--spacing-xl);
+  padding: var(--spacing-xl) var(--spacing-lg);
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle accent bar at bottom of header */
+.dashboard-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-primary) 0%, var(--status-active) 100%);
+}
+
+.dashboard-header h1 {
+  font-size: 36px;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.1;
+  color: #ffffff;
+  margin-bottom: var(--spacing-sm);
+  letter-spacing: -0.5px;
+}
+
+.dashboard-header p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 0;
+  font-weight: var(--font-weight-regular);
+}
+
+.dashboard-content {
+  width: 100%;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
+}
+
+.dashboard-footer {
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--border-light);
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  transition: all var(--transition-smooth);
+}
+
+.dashboard-footer:hover {
+  color: var(--text-secondary);
+}
+
+/* ============================================================================
+   4. PROJECT CARD STYLES
+   ============================================================================ */
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  border-left: 4px solid var(--priority-medium);
+  border-top: 1px solid var(--border-light);
+  box-shadow: var(--shadow-md);
+  padding: 20px;
+  transition: all var(--transition-smooth);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle top gradient accent bar */
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.3), transparent);
+  opacity: 0;
+  transition: opacity var(--transition-smooth);
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+/* Priority Modifiers — Left border color coding */
+.project-card.project-card--priority-high {
+  border-left-color: var(--priority-high);
+}
+
+.project-card.project-card--priority-medium {
+  border-left-color: var(--priority-medium);
+}
+
+.project-card.project-card--priority-low {
+  border-left-color: var(--priority-low);
+}
+
+/* Hover State — Sophisticated elevation and visual feedback */
+.project-card:hover {
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-4px);
+  border-top-color: var(--accent-primary);
+}
+
+.project-card:active {
+  transform: translateY(-2px);
+}
+
+/* Card Header Section */
+.project-card-header {
+  margin-bottom: var(--spacing-lg);
+}
+
+.project-card-title {
+  font-size: 18px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  letter-spacing: -0.2px;
+}
+
+.project-card-owner {
+  font-size: 13px;
+  font-weight: var(--font-weight-regular);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Metadata Row — Status and Priority */
+.project-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+/* Activity Section */
+.project-activity {
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--border-light);
+}
+
+.project-activity-label {
+  display: block;
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-tertiary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.project-activity-text {
+  font-size: 14px;
+  font-weight: var(--font-weight-regular);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ============================================================================
+   5. STATUS BADGE STYLES — ENHANCED POLISH
+   ============================================================================ */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: var(--radius-lg);
+  font-size: 12px;
+  font-weight: var(--font-weight-semibold);
+  text-transform: capitalize;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  border: 1.5px solid;
+}
+
+/* Status: Active */
+.status-badge.status-badge--active {
+  background: linear-gradient(135deg, var(--status-active-bg) 0%, rgba(34, 197, 94, 0.04) 100%);
+  color: var(--status-active);
+  border-color: var(--status-active-border);
+}
+
+.status-badge.status-badge--active::before {
+  content: '●';
+  margin-right: 6px;
+  font-size: 6px;
+  display: inline-block;
+}
+
+.status-badge.status-badge--active:hover {
+  background: linear-gradient(135deg, var(--status-active-bg) 0%, rgba(34, 197, 94, 0.1) 100%);
+  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.15);
+}
+
+/* Status: On Hold */
+.status-badge.status-badge--on-hold {
+  background: linear-gradient(135deg, var(--status-on-hold-bg) 0%, rgba(249, 115, 22, 0.04) 100%);
+  color: var(--status-on-hold-text);
+  border-color: var(--status-on-hold-border);
+}
+
+.status-badge.status-badge--on-hold::before {
+  content: '⊘';
+  margin-right: 6px;
+  font-size: 10px;
+}
+
+.status-badge.status-badge--on-hold:hover {
+  background: linear-gradient(135deg, var(--status-on-hold-bg) 0%, rgba(249, 115, 22, 0.1) 100%);
+  box-shadow: 0 2px 8px rgba(249, 115, 22, 0.15);
+}
+
+/* Status: Completed */
+.status-badge.status-badge--completed {
+  background: linear-gradient(135deg, var(--status-completed-bg) 0%, rgba(2, 132, 199, 0.04) 100%);
+  color: var(--status-completed);
+  border-color: var(--status-completed-border);
+}
+
+.status-badge.status-badge--completed::before {
+  content: '✓';
+  margin-right: 6px;
+  font-weight: var(--font-weight-bold);
+}
+
+.status-badge.status-badge--completed:hover {
+  background: linear-gradient(135deg, var(--status-completed-bg) 0%, rgba(2, 132, 199, 0.1) 100%);
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.15);
+}
+
+/* ============================================================================
+   6. PRIORITY INDICATOR STYLES — ENHANCED POLISH
+   ============================================================================ */
+
+.priority-indicator {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: var(--radius-md);
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  border: 1.5px solid;
+  transition: all var(--transition-fast);
+}
+
+/* Priority: High */
+.priority-indicator.priority-indicator--high {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.08) 0%, rgba(220, 38, 38, 0.04) 100%);
+  color: var(--priority-high);
+  border-color: rgba(220, 38, 38, 0.3);
+}
+
+.priority-indicator.priority-indicator--high:hover {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.12) 0%, rgba(220, 38, 38, 0.08) 100%);
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.12);
+}
+
+/* Priority: Medium */
+.priority-indicator.priority-indicator--medium {
+  background: linear-gradient(135deg, rgba(234, 88, 12, 0.08) 0%, rgba(234, 88, 12, 0.04) 100%);
+  color: var(--priority-medium);
+  border-color: rgba(234, 88, 12, 0.3);
+}
+
+.priority-indicator.priority-indicator--medium:hover {
+  background: linear-gradient(135deg, rgba(234, 88, 12, 0.12) 0%, rgba(234, 88, 12, 0.08) 100%);
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.12);
+}
+
+/* Priority: Low */
+.priority-indicator.priority-indicator--low {
+  background: linear-gradient(135deg, rgba(107, 114, 128, 0.08) 0%, rgba(107, 114, 128, 0.04) 100%);
+  color: var(--priority-low);
+  border-color: rgba(107, 114, 128, 0.3);
+}
+
+.priority-indicator.priority-indicator--low:hover {
+  background: linear-gradient(135deg, rgba(107, 114, 128, 0.12) 0%, rgba(107, 114, 128, 0.08) 100%);
+  box-shadow: 0 2px 8px rgba(107, 114, 128, 0.12);
+}
+
+/* ============================================================================
+   7. FOCUS & ACCESSIBILITY STATES — ENHANCED VISIBILITY
+   ============================================================================ */
+
+.project-card:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+  box-shadow: var(--shadow-xl), 0 0 0 4px var(--accent-primary-light);
+}
+
+.status-badge:focus-visible,
+.priority-indicator:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--accent-primary-light);
+}
+
+/* ============================================================================
+   8. RESPONSIVE DESIGN — MOBILE-FIRST APPROACH WITH POLISH
+   ============================================================================ */
+
+/* Mobile/Default: < 768px */
+/* 1-column layout, 16px padding, 16px gap */
+
+@media (min-width: 768px) {
+  /* Tablet: 768px – 1023px */
+  /* 2-column layout, 20px gap, 24px padding */
+
+  .dashboard {
+    padding: var(--spacing-lg);
+  }
+
+  .dashboard-header {
+    padding: var(--spacing-xl);
+    margin-bottom: 32px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 40px;
+  }
+
+  .dashboard-header p {
+    font-size: 16px;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Desktop: 1024px+ */
+  /* 3-column layout, 24px gap, 32px padding, max-width constraint */
+
+  .dashboard {
+    padding: var(--spacing-xl);
+    margin: 0 auto;
+    max-width: 1280px;
+  }
+
+  .dashboard-header {
+    margin-bottom: 40px;
+    padding: 40px 32px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 44px;
+  }
+
+  .dashboard-header p {
+    font-size: 17px;
+    max-width: 600px;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-lg);
+  }
+
+  .project-card {
+    padding: 24px;
+  }
+
+  .project-card-title {
+    font-size: 19px;
+  }
+}
+
+/* ============================================================================
+   9. ANIMATIONS & UTILITIES
+   ============================================================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Subtle entrance animation for cards */
+.project-card {
+  animation: fadeIn var(--transition-ease) ease-out forwards;
+}
+
+.project-card:nth-child(1) { animation-delay: 50ms; }
+.project-card:nth-child(2) { animation-delay: 100ms; }
+.project-card:nth-child(3) { animation-delay: 150ms; }
+.project-card:nth-child(4) { animation-delay: 200ms; }
+.project-card:nth-child(5) { animation-delay: 250ms; }
+.project-card:nth-child(6) { animation-delay: 300ms; }
+.project-card:nth-child(n+7) { animation-delay: 350ms; }
+
+/* Smooth pulse animation for active status indicator */
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.status-badge.status-badge--active::before {
+  animation: statusPulse 2s ease-in-out infinite;
+}
+
+/* Text truncation for long project names */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.truncate-multi {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Visually hidden but screen-reader accessible */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ============================================================================
+   10. PRINT STYLES (Optional)
+   ============================================================================ */
+
+@media print {
+  body {
+    background-color: var(--bg-primary);
+  }
+
+  .dashboard {
+    padding: 0;
+  }
+
+  .project-card {
+    box-shadow: none;
+    border: 1px solid var(--border-light);
+    page-break-inside: avoid;
+  }
+
+  .project-card:hover {
+    box-shadow: none;
+    transform: none;
+  }
+
+  .dashboard-footer {
+    display: none;
+  }
+}
+
+/* ============================================================================
+   END: Project Pulse Dashboard Styles
+   ============================================================================ */

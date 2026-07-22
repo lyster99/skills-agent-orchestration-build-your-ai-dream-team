@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Pulse</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Dashboard Header -->
+        <header class="dashboard-header">
+            <h1>Project Pulse</h1>
+            <p>Real-time project status and activity overview</p>
+        </header>
+
+        <!-- Dashboard Content -->
+        <main class="dashboard-content">
+            <div class="project-grid" id="projectGrid">
+                <!-- Projects will be dynamically rendered here -->
+            </div>
+        </main>
+
+        <!-- Dashboard Footer -->
+        <footer class="dashboard-footer">
+            <p>Last updated: <span id="lastUpdated">Loading...</span></p>
+        </footer>
+    </div>
+
+    <script>
+        /**
+         * Initialize the Project Pulse Dashboard
+         * Fetches project data and renders cards dynamically
+         */
+        async function initializeDashboard() {
+            try {
+                // Fetch project data
+                const response = await fetch('project-data.json');
+                if (!response.ok) {
+                    throw new Error(`Failed to fetch project data: ${response.status}`);
+                }
+
+                const data = await response.json();
+                if (!data.projects || !Array.isArray(data.projects)) {
+                    throw new Error('Invalid project data structure');
+                }
+
+                // Render projects
+                renderProjects(data.projects);
+
+                // Update timestamp
+                updateTimestamp();
+            } catch (error) {
+                console.error('Error initializing dashboard:', error);
+                renderErrorMessage(error.message);
+            }
+        }
+
+        /**
+         * Render project cards in the grid
+         * @param {Array} projects - Array of project objects
+         */
+        function renderProjects(projects) {
+            const projectGrid = document.getElementById('projectGrid');
+            
+            if (!projects || projects.length === 0) {
+                projectGrid.innerHTML = '<p>No projects available</p>';
+                return;
+            }
+
+            projectGrid.innerHTML = projects.map(project => createProjectCard(project)).join('');
+        }
+
+        /**
+         * Create a project card HTML element
+         * @param {Object} project - Project data object
+         * @returns {String} HTML string for the project card
+         */
+        function createProjectCard(project) {
+            const {
+                name = 'Untitled Project',
+                owner = 'Unknown',
+                status = 'Active',
+                recentActivity = 'No recent activity',
+                priority = 'Low'
+            } = project;
+
+            // Convert status and priority to lowercase for CSS class names
+            const statusClass = status.toLowerCase().replace(/\s+/g, '-');
+            const priorityClass = priority.toLowerCase();
+
+            return `
+                <article class="project-card project-card--priority-${priorityClass}">
+                    <div class="project-card-header">
+                        <h2 class="project-card-title">${escapeHtml(name)}</h2>
+                        <p class="project-card-owner">${escapeHtml(owner)}</p>
+                    </div>
+
+                    <div class="project-meta">
+                        <span class="status-badge status-badge--${statusClass}">
+                            ${escapeHtml(status)}
+                        </span>
+                        <span class="priority-indicator priority-indicator--${priorityClass}">
+                            ${capitalizeFirst(priority)}
+                        </span>
+                    </div>
+
+                    <div class="project-activity">
+                        <p class="project-activity-label">Recent Activity</p>
+                        <p class="project-activity-text">${escapeHtml(recentActivity)}</p>
+                    </div>
+                </article>
+            `;
+        }
+
+        /**
+         * Escape HTML special characters to prevent XSS
+         * @param {String} text - Text to escape
+         * @returns {String} Escaped HTML text
+         */
+        function escapeHtml(text) {
+            if (!text) return '';
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return String(text).replace(/[&<>"']/g, char => map[char]);
+        }
+
+        /**
+         * Capitalize first letter of a string
+         * @param {String} str - String to capitalize
+         * @returns {String} Capitalized string
+         */
+        function capitalizeFirst(str) {
+            if (!str) return '';
+            return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+        }
+
+        /**
+         * Update last updated timestamp
+         */
+        function updateTimestamp() {
+            const now = new Date();
+            const timeString = now.toLocaleString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            document.getElementById('lastUpdated').textContent = timeString;
+        }
+
+        /**
+         * Render error message if data loading fails
+         * @param {String} message - Error message
+         */
+        function renderErrorMessage(message) {
+            const projectGrid = document.getElementById('projectGrid');
+            projectGrid.innerHTML = `
+                <div style="grid-column: 1 / -1; padding: 20px; background: #fee2e2; border: 1px solid #fecaca; border-radius: 8px;">
+                    <p style="color: #991b1b; margin: 0;">Error loading projects: ${escapeHtml(message)}</p>
+                </div>
+            `;
+        }
+
+        // Initialize dashboard when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeDashboard);
+        } else {
+            initializeDashboard();
+        }
+    </script>
+</body>
+</html>

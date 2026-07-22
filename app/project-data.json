@@ -1,0 +1,53 @@
+{
+  "projects": [
+    {
+      "name": "Agent Orchestration Framework",
+      "owner": "Mona",
+      "status": "Active",
+      "recentActivity": "Completed skill registry integration",
+      "priority": "High"
+    },
+    {
+      "name": "Dashboard UI Redesign",
+      "owner": "Alex",
+      "status": "Active",
+      "recentActivity": "Implemented responsive layout",
+      "priority": "High"
+    },
+    {
+      "name": "API Rate Limiting",
+      "owner": "Jordan",
+      "status": "Active",
+      "recentActivity": "Deployed to staging environment",
+      "priority": "Medium"
+    },
+    {
+      "name": "Legacy System Migration",
+      "owner": "Casey",
+      "status": "On Hold",
+      "recentActivity": "Awaiting stakeholder approval",
+      "priority": "Medium"
+    },
+    {
+      "name": "Documentation Portal v3",
+      "owner": "Sam",
+      "status": "Completed",
+      "recentActivity": "Launched to production - v3.1.0",
+      "priority": "Low"
+    },
+    {
+      "name": "Security Audit Remediation",
+      "owner": "Mona",
+      "status": "Active",
+      "recentActivity": "Fixed 8 critical vulnerabilities",
+      "priority": "High"
+    },
+    {
+      "name": "Database Performance Optimization",
+      "owner": "Jordan",
+      "status": "Active",
+      "recentActivity": "Query optimization reduced load by 40%",
+      "priority": "Medium"
+    }
+  ]
+}
